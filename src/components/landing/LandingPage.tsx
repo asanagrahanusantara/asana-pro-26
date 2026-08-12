@@ -54,7 +54,8 @@ const PRICING = [
     {
         name: 'Paket Agency',
         desc: 'Untuk agen properti individu yang baru mulai.',
-        price: 49000,
+        price: 0,
+        originalPrice: 49000,
         features: [
             '1 akun Admin + 1 akun Marketing',
             'Hingga 10 listing properti aktif',
@@ -66,7 +67,8 @@ const PRICING = [
     {
         name: 'Paket Profesional',
         desc: 'Untuk tim kecil yang mulai scaling closingan.',
-        price: 125000,
+        price: 0,
+        originalPrice: 125000,
         featured: true,
         features: [
             'Hingga 10 akun Marketing',
@@ -80,7 +82,8 @@ const PRICING = [
     {
         name: 'Paket Business',
         desc: 'Untuk agensi skala besar & multi-cabang.',
-        price: 199000,
+        price: 0,
+        originalPrice: 199000,
         features: [
             'Akun Marketing unlimited',
             'Listing properti unlimited',
@@ -377,8 +380,13 @@ export default function LandingPage() {
                                 {plan.featured && <span className={styles.priceBadge}>Paling Populer</span>}
                                 <div className={styles.priceName}>{plan.name}</div>
                                 <div className={styles.priceDesc}>{plan.desc}</div>
-                                <div className={styles.priceValue}>
-                                    Rp{plan.price.toLocaleString('id-ID')}<span> /bulan</span>
+                                <div>
+                                    <div className={styles.priceOld}>
+                                        Rp{plan.originalPrice.toLocaleString('id-ID')}/bulan
+                                    </div>
+                                    <div className={styles.priceValue}>
+                                        Rp{plan.price.toLocaleString('id-ID')}<span> /bulan</span>
+                                    </div>
                                 </div>
                                 <ul className={styles.priceList}>
                                     {plan.features.map((f) => (
