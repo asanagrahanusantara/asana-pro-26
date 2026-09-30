@@ -34,10 +34,38 @@ const PROBLEMS = [
 ];
 
 const FEATURES = [
-    { title: 'Management Property', text: 'Semua listing properti dikelola dalam satu dashboard yang rapi dan mudah diakses.' },
-    { title: 'CRM Klien', text: 'Menyimpan dan mengelola database klien secara profesional, lengkap dengan status leads.' },
-    { title: 'Deal & Pembayaran', text: 'Update dan tracking pembayaran deal klien tanpa perlu hitung manual.' },
-    { title: 'Sharing Link', text: 'Bagikan detail properti ke klien secara profesional lewat satu link, tanpa PDF besar.' },
+    {
+        id: 'management',
+        number: '01',
+        tag: 'Inventory Hub',
+        title: 'Management Property',
+        text: 'Semua listing properti dikelola dalam satu dashboard yang rapi, real-time, dan mudah diakses kapan saja.',
+        icon: '/img/management.png',
+    },
+    {
+        id: 'crm',
+        number: '02',
+        tag: 'Leads & Pipeline',
+        title: 'CRM Klien',
+        text: 'Menyimpan dan mengelola database klien secara profesional, lengkap dengan status leads dan riwayat follow-up.',
+        icon: '/img/crm.png',
+    },
+    {
+        id: 'deals',
+        number: '03',
+        tag: 'Commission Tracker',
+        title: 'Deal & Pembayaran',
+        text: 'Update dan tracking pembayaran deal klien, komisi agen, dan laporan transaksi tanpa perlu hitung manual.',
+        icon: '/img/deals.png',
+    },
+    {
+        id: 'sharing',
+        number: '04',
+        tag: 'WhatsApp Ready',
+        title: 'Sharing Link',
+        text: 'Bagikan detail properti ke klien secara profesional lewat satu link bersih dan cepat, tanpa perlu kirim PDF besar.',
+        icon: '/img/sharing.png',
+    },
 ];
 
 const COMPARISON = [
@@ -116,6 +144,7 @@ const FAQS = [
 
 export default function LandingPage() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [workflowFlipped, setWorkflowFlipped] = useState(false);
 
     return (
         <div className={styles.page}>
@@ -180,7 +209,10 @@ export default function LandingPage() {
                                     <span className={`${styles.trafficDot} ${styles.dotRed}`} />
                                     <span className={`${styles.trafficDot} ${styles.dotYellow}`} />
                                     <span className={`${styles.trafficDot} ${styles.dotGreen}`} />
-                                    <div className={styles.urlBar}>🔒 app.asanpro.id/dashboard</div>
+                                    <div className={styles.urlBar}>
+                                        <img width="12" height="12" src="https://img.icons8.com/?size=100&id=tz3g4rdhmLr6&format=png&color=000000" alt="lock" style={{ verticalAlign: 'middle', marginRight: '4px' }} />
+                                        www.asanpro.id/dashboard
+                                    </div>
                                 </div>
 
                                 <div className={styles.dashHeader}>
@@ -190,19 +222,19 @@ export default function LandingPage() {
 
                                 <div className={styles.mockupStats}>
                                     <div className={`${styles.statCard} ${styles.statTeal}`}>
-                                        <div className={styles.statNum}>12</div>
+                                        <div className={styles.statNum}>22</div>
                                         <div className={styles.statLabel}>Properti Aktif</div>
                                     </div>
                                     <div className={`${styles.statCard} ${styles.statRed}`}>
-                                        <div className={styles.statNum}>8</div>
+                                        <div className={styles.statNum}>12</div>
                                         <div className={styles.statLabel}>Terjual</div>
                                     </div>
                                     <div className={`${styles.statCard} ${styles.statDark}`}>
-                                        <div className={styles.statNum}>4</div>
+                                        <div className={styles.statNum}>8</div>
                                         <div className={styles.statLabel}>Disewa</div>
                                     </div>
                                     <div className={`${styles.statCard} ${styles.statDark}`}>
-                                        <div className={styles.statNum}>34</div>
+                                        <div className={styles.statNum}>54</div>
                                         <div className={styles.statLabel}>Total Klien</div>
                                     </div>
                                 </div>
@@ -213,16 +245,20 @@ export default function LandingPage() {
                                         <span className={styles.dashListingLink}>Lihat Semua →</span>
                                     </div>
                                     <div className={styles.listingItem}>
-                                        <span className={styles.listingIcon}>📍</span>
+                                        <span className={styles.listingIcon}>
+                                            <img width="18" height="18" src="https://img.icons8.com/?size=100&id=OBmVbH2qOGwK&format=png&color=000000" alt="marker" />
+                                        </span>
                                         <div>
-                                            <b>Rumah Mewah Pondok Indah</b>
+                                            <b>Rumah Mewah Jakarta</b>
                                             <span>Dijual · Rp 4,5M</span>
                                         </div>
                                     </div>
                                     <div className={styles.listingItem}>
-                                        <span className={styles.listingIcon}>📍</span>
+                                        <span className={styles.listingIcon}>
+                                            <img width="18" height="18" src="https://img.icons8.com/?size=100&id=OBmVbH2qOGwK&format=png&color=000000" alt="marker" />
+                                        </span>
                                         <div>
-                                            <b>Apartemen Sudirman 2BR</b>
+                                            <b>Villa Premium Bali</b>
                                             <span>Disewa · Rp 8jt/bln</span>
                                         </div>
                                     </div>
@@ -230,31 +266,35 @@ export default function LandingPage() {
 
                                 <div className={styles.mockupFinance}>
                                     <div className={styles.financeRow}>
-                                        <span>Total Revenue</span><b>Rp 202.000.000</b>
+                                        <span>Total Revenue</span><b>Rp 550.000.000</b>
                                     </div>
                                     <div className={styles.financeRow}>
-                                        <span>Net Profit</span><b>Rp 202.000.000</b>
+                                        <span>Net Profit</span><b>Rp 550.000.000</b>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Kartu mengambang: closing baru */}
                             <div className={`${styles.floatCard} ${styles.floatCard1}`}>
-                                <div className={styles.floatIcon}>📈</div>
+                                <div className={styles.floatIcon}>
+                                    <img width="24" height="24" src="https://img.icons8.com/?size=100&id=JMW5nWkMwm6N&format=png&color=000000" alt="growth" />
+                                </div>
                                 <div>
                                     <div className={styles.floatTitle}>Closing Baru!</div>
-                                    <div className={styles.floatValue}>+Rp 6.200.000</div>
-                                    <div className={styles.floatSub}>Komisi otomatis tercatat</div>
+                                    <div className={styles.floatValue}>+Rp 800.000.000</div>
+                                    <div className={styles.floatSub}>Tracking Pembayaran Otomatis</div>
                                 </div>
                             </div>
 
                             {/* Kartu mengambang: leaderboard */}
                             <div className={`${styles.floatCard} ${styles.floatCard2}`}>
-                                <div className={styles.floatIcon}>🏆</div>
+                                <div className={styles.floatIcon}>
+                                    <img width="24" height="24" src="https://img.icons8.com/?size=100&id=uveiovUxXKW2&format=png&color=000000" alt="trophy" />
+                                </div>
                                 <div>
                                     <div className={styles.floatTitle}>Agen #1 Bulan Ini</div>
                                     <div className={styles.floatValue}>Siti Rahayu</div>
-                                    <div className={styles.floatSub}>5 listing · 3 closing</div>
+                                    <div className={styles.floatSub}>19 listing · 10 closing</div>
                                 </div>
                             </div>
                         </div>
@@ -273,7 +313,9 @@ export default function LandingPage() {
                     <div className={styles.grid3}>
                         {PROBLEMS.map((p) => (
                             <div key={p.title} className={styles.card}>
-                                <div className={styles.cardIcon}>⚠️</div>
+                                <div className={styles.cardIcon}>
+                                    <img width="35" height="35" src="https://img.icons8.com/?size=100&id=20732&format=png&color=000000" alt="warning" />
+                                </div>
                                 <div className={styles.cardTitle}>{p.title}</div>
                                 <div className={styles.cardText}>{p.text}</div>
                             </div>
@@ -289,24 +331,50 @@ export default function LandingPage() {
                         <div className={styles.sectionEyebrow}>Untuk Siapa</div>
                         <h2 className={styles.h2}>Pilihan Workflow Sesuai Peran Anda</h2>
                     </div>
-                    <div className={styles.splitGrid}>
-                        <div className={`${styles.splitCard} ${styles.teal}`}>
-                            <div className={styles.splitTitle}>👤 Khusus Agen Properti Mandiri</div>
-                            <ul className={styles.splitList}>
-                                <li><b>Personal Inventory Hub</b>Simpan semua listingan di satu tempat aman. Ubah status unit (Available, Booking, Sold) hanya hitungan detik.</li>
-                                <li><b>Simple Personal CRM</b>Pantau status leads (New, Prospect, Hot, Deal) agar tahu siapa yang harus dihubungi duluan.</li>
-                                <li><b>Instant Sharing Link</b>Kirim satu link bersih, klien langsung lihat foto dan detail properti.</li>
-                                <li><b>Personal Deal Tracker</b>Catat riwayat pembayaran dan estimasi komisi tanpa rumus Excel rumit.</li>
-                            </ul>
-                        </div>
-                        <div className={`${styles.splitCard} ${styles.purple}`}>
-                            <div className={styles.splitTitle}>👥 Tim In-House & Owner Agency</div>
-                            <ul className={styles.splitList}>
-                                <li><b>Multi-User & Marketing Monitoring</b>Monitor aktivitas dan performa banyak marketing dari satu dashboard terpusat.</li>
-                                <li><b>Centralized Enterprise CRM</b>Data klien aman di sistem perusahaan, tidak hilang saat ada marketing resign.</li>
-                                <li><b>Agency Financial Overview</b>Pantau total uang masuk, komisi, hingga net profit secara otomatis.</li>
-                                <li><b>Real-Time Analytics Dashboard</b>Grafik perkembangan proyek yang rapi untuk rapat dengan direksi atau investor.</li>
-                            </ul>
+                    <div className={styles.workflowToggle}>
+                        <button
+                            className={`${styles.btn} ${!workflowFlipped ? styles.btnPrimary : styles.btnGhost}`}
+                            onClick={() => setWorkflowFlipped(false)}
+                        >
+                            Agen Mandiri
+                        </button>
+                        <button
+                            className={`${styles.btn} ${workflowFlipped ? styles.btnPrimary : styles.btnGhost}`}
+                            onClick={() => setWorkflowFlipped(true)}
+                        >
+                            Tim In-House & Agency
+                        </button>
+                    </div>
+                    <div className={styles.flipContainer}>
+                        <div className={`${styles.flipCard} ${workflowFlipped ? styles.flipped : ''}`}>
+                            <div className={styles.flipCardFront}>
+                                <div className={`${styles.splitCard} ${styles.teal}`}>
+                                    <div className={styles.splitTitle}>
+                                        <img width="25" height="25" src="https://img.icons8.com/?size=100&id=IerOpHeUt2OH&format=png&color=000000" alt="person" style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                                        Khusus Agen Properti Mandiri
+                                    </div>
+                                    <ul className={styles.splitList}>
+                                        <li><b>Personal Inventory Hub</b>Simpan semua listingan di satu tempat aman. Ubah status unit (Available, Booking, Sold) hanya hitungan detik.</li>
+                                        <li><b>Simple Personal CRM</b>Pantau status leads (New, Prospect, Hot, Deal) agar tahu siapa yang harus dihubungi duluan.</li>
+                                        <li><b>Instant Sharing Link</b>Kirim satu link bersih, klien langsung lihat foto dan detail properti.</li>
+                                        <li><b>Personal Deal Tracker</b>Catat riwayat pembayaran dan estimasi komisi tanpa rumus Excel rumit.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className={styles.flipCardBack}>
+                                <div className={`${styles.splitCard} ${styles.purple}`}>
+                                    <div className={styles.splitTitle}>
+                                        <img width="25" height="25" src="https://img.icons8.com/?size=100&id=qdiD1wZOvDsv&format=png&color=000000" alt="group" style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                                        Tim In-House & Owner Agency
+                                    </div>
+                                    <ul className={styles.splitList}>
+                                        <li><b>Multi-User & Marketing Monitoring</b>Monitor aktivitas dan performa banyak marketing dari satu dashboard terpusat.</li>
+                                        <li><b>Centralized Enterprise CRM</b>Data klien aman di sistem perusahaan, tidak hilang saat ada marketing resign.</li>
+                                        <li><b>Agency Financial Overview</b>Pantau total uang masuk, komisi, hingga net profit secara otomatis.</li>
+                                        <li><b>Real-Time Analytics Dashboard</b>Grafik perkembangan proyek yang rapi untuk rapat dengan direksi atau investor.</li>
+                                    </ul>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -318,13 +386,30 @@ export default function LandingPage() {
                     <div className={styles.sectionHead}>
                         <div className={styles.sectionEyebrow}>Fitur Utama</div>
                         <h2 className={styles.h2}>Satu Platform, Semua Kebutuhan Agensi</h2>
+                        <p className={styles.sub}>Setiap fitur dirancang presisi untuk mempercepat alur kerja agensi properti Anda.</p>
                     </div>
-                    <div className={styles.grid4}>
+                    <div className={styles.featureShowcaseGrid}>
                         {FEATURES.map((f) => (
-                            <div key={f.title} className={styles.card}>
-                                <div className={styles.cardIcon}>✦</div>
-                                <div className={styles.cardTitle}>{f.title}</div>
-                                <div className={styles.cardText}>{f.text}</div>
+                            <div key={f.id} className={styles.featureShowcaseCard}>
+                                <div className={styles.featureImgFrame}>
+                                    <div className={styles.frameBar}>
+                                        <span className={styles.frameDotRed} />
+                                        <span className={styles.frameDotYellow} />
+                                        <span className={styles.frameDotGreen} />
+                                        <span className={styles.frameTitle}>{f.title}</span>
+                                    </div>
+                                    <div className={styles.imgContainer}>
+                                        <img src={f.icon} alt={f.title} className={styles.featureImg} />
+                                    </div>
+                                </div>
+                                <div className={styles.featureCardBottom}>
+                                    <div className={styles.featureBadge}>
+                                        <span className={styles.featureNumber}>{f.number}</span>
+                                        <span className={styles.featureTag}>{f.tag}</span>
+                                    </div>
+                                    <h3 className={styles.featureTitle}>{f.title}</h3>
+                                    <p className={styles.featureText}>{f.text}</p>
+                                </div>
                             </div>
                         ))}
                     </div>
@@ -353,11 +438,11 @@ export default function LandingPage() {
                             <tbody>
                                 {COMPARISON.map((row) => (
                                     <tr key={row.label}>
-                                        <td>{row.label}</td>
-                                        <td className={row.ap ? 'yes' : 'no'}>{row.ap ? '✓ Ya' : '— Tidak'}</td>
-                                        <td className={row.trello ? 'yes' : 'no'}>{row.trello ? '✓ Ya' : '— Tidak'}</td>
-                                        <td className={row.clickup ? 'yes' : 'no'}>{row.clickup ? '✓ Ya' : '— Tidak'}</td>
-                                        <td className={row.sheets ? 'yes' : 'no'}>{row.sheets ? '✓ Ya' : '— Tidak'}</td>
+                                        <td data-label="Fitur">{row.label}</td>
+                                        <td data-label="AsanaPro" className={row.ap ? styles.yes : styles.no}>{row.ap ? '✓ Ya' : '— Tidak'}</td>
+                                        <td data-label="Trello" className={row.trello ? styles.yes : styles.no}>{row.trello ? '✓ Ya' : '— Tidak'}</td>
+                                        <td data-label="ClickUp" className={row.clickup ? styles.yes : styles.no}>{row.clickup ? '✓ Ya' : '— Tidak'}</td>
+                                        <td data-label="Google Sheets" className={row.sheets ? styles.yes : styles.no}>{row.sheets ? '✓ Ya' : '— Tidak'}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -365,7 +450,6 @@ export default function LandingPage() {
                     </div>
                 </div>
             </section>
-
             {/* PRICING */}
             <section id="harga" className={styles.section} style={{ background: '#050914' }}>
                 <div className={styles.container}>
@@ -404,7 +488,7 @@ export default function LandingPage() {
                         ))}
                     </div>
                     <p className={styles.priceNote}>
-                        🎉 Saat ini AsanaPro masih dalam masa <b>Early Access</b> — semua paket dapat diakses gratis penuh selama masa promosi. Harga di atas akan berlaku setelah periode early access berakhir.
+                        <img width="25" height="25" src="https://img.icons8.com/?size=100&id=wVnsxSeJRYdI&format=png&color=000000" alt="party" style={{ marginRight: '6px', verticalAlign: 'middle' }} /> Saat ini AsanaPro masih dalam masa <b>Early Access</b> — semua paket dapat diakses gratis penuh selama masa promosi. Harga di atas akan berlaku setelah periode early access berakhir.
                     </p>
                 </div>
             </section>

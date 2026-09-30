@@ -14,8 +14,21 @@
 }
 
 .gradientSection {
-    background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-deep) 30%, var(--bg-blue) 100%);
+    background:
+        radial-gradient(circle at 50% 120%, var(--bg-blue) 0%, transparent 55%),
+        radial-gradient(circle at 20% 130%, var(--teal) 0%, transparent 40%),
+        radial-gradient(circle at 80% 130%, var(--purple) 0%, transparent 40%),
+        var(--bg-deep);
     position: relative;
+}
+
+@media (max-width: 768px) {
+    .gradientSection {
+        background: linear-gradient(to top,
+                rgba(20, 71, 209, 0.9) 0%,
+                rgba(45, 217, 196, 0.5) 45%,
+                var(--bg-deep) 80%);
+    }
 }
 
 .container {
@@ -404,7 +417,42 @@
     line-height: 1.6;
 }
 
-/* WORKFLOW SPLIT */
+/* WORKFLOW SPLIT & FLIP CARD */
+.workflowToggle {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.flipContainer {
+    perspective: 1200px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.flipCard {
+    display: grid;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flipCard.flipped {
+    transform: rotateY(180deg);
+}
+
+.flipCardFront,
+.flipCardBack {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+}
+
+.flipCardBack {
+    transform: rotateY(180deg);
+}
+
 .splitGrid {
     display: grid;
     gap: 20px;
@@ -474,27 +522,148 @@
     font-weight: 600;
 }
 
-/* FEATURE GRID */
-.grid4 {
+/* FEATURE SHOWCASE REDESIGN */
+.featureShowcaseGrid {
     display: grid;
     gap: 20px;
 }
 
-@media (min-width: 700px) {
-    .grid4 {
-        grid-template-columns: 1fr 1fr;
+@media (min-width: 640px) {
+    .featureShowcaseGrid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (min-width: 1000px) {
-    .grid4 {
+@media (min-width: 1024px) {
+    .featureShowcaseGrid {
         grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
     }
+}
+
+.featureShowcaseCard {
+    background: linear-gradient(145deg, rgba(16, 25, 45, 0.75), rgba(7, 12, 24, 0.85));
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.featureShowcaseCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 217, 196, 0.4);
+    box-shadow: 0 20px 40px -15px rgba(45, 217, 196, 0.15);
+}
+
+.featureCardTop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.featureBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.featureNumber {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--teal);
+    background: rgba(45, 217, 196, 0.12);
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(45, 217, 196, 0.25);
+}
+
+.featureTag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.featureTitle {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 4px 0 0;
+    color: var(--text);
+    letter-spacing: -0.01em;
+}
+
+.featureText {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* FRAME & IMAGE SHOWCASE (FIXED 70% TOP CROP) */
+.featureImgFrame {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #090e1a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.frameBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: #0d1527;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.frameDotRed { width: 8px; height: 8px; border-radius: 50%; background: #ff5f57; }
+.frameDotYellow { width: 8px; height: 8px; border-radius: 50%; background: #febc2e; }
+.frameDotGreen { width: 8px; height: 8px; border-radius: 50%; background: #28c840; }
+
+.frameTitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-left: 6px;
+}
+
+.imgContainer {
+    position: relative;
+    width: 100%;
+    padding: 12px;
+    background: #060a14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.featureImg {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    user-select: none;
+}
+
+.featureCardBottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
 }
 
 /* COMPARISON TABLE */
 .tableWrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--card-border);
     border-radius: 16px;
 }
@@ -522,6 +691,7 @@
     letter-spacing: 0.04em;
 }
 
+.table td.yes,
 .table td.yes {
     color: var(--teal);
     font-weight: 700;
@@ -540,6 +710,71 @@
     position: sticky;
     left: 0;
     background: #070c1a;
+    z-index: 1;
+}
+
+@media (max-width: 640px) {
+    .tableWrap {
+        overflow-x: visible;
+        border: none;
+        border-radius: 0;
+    }
+
+    .table {
+        min-width: 0;
+        border-collapse: separate;
+        border-spacing: 0px;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tr {
+        display: block;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 4px 0;
+        margin-bottom: 14px
+    }
+
+    .table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        white-space: normal;
+        border-bottom: 1px solid var(--card-border);
+        padding: 10px 16px;
+    }
+
+    .table td:last-child {
+        border-bottom: none;
+    }
+
+    .table td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-right: 12px;
+        flex-shrink: 0;
+    }
+
+    .table td:first-child {
+        position: static;
+        background: transparent;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+        border-bottom: 1px solid var(--card-border);
+    }
+
+    .table td:first-child::before {
+        content: none;
+    }
 }
 
 /* PRICING */
